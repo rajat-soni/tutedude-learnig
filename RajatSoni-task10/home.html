@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Animated Counter</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+.spacer {
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #f1f5f9;
+}
+
+.counter-section {
+    padding: 80px 20px;
+    background: #111827;
+    color: white;
+}
+
+.counter-container {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    text-align: center;
+}
+
+.counter-box h2 {
+    font-size: 45px;
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.counter-box p {
+    font-size: 16px;
+}
+
+@media(max-width: 600px) {
+    .counter-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="spacer">
+    <h1>Scroll Down ↓</h1>
+</div>
+
+<section class="counter-section" id="counterSection">
+
+    <div class="counter-container">
+
+        <div class="counter-box">
+            <h2 class="counter" data-target="500">0</h2>
+            <p>Happy Customers</p>
+        </div>
+
+        <div class="counter-box">
+            <h2 class="counter" data-target="120">0</h2>
+            <p>Projects Completed</p>
+        </div>
+
+        <div class="counter-box">
+            <h2 class="counter" data-target="10">0</h2>
+            <p>Years Experience</p>
+        </div>
+
+        <div class="counter-box">
+            <h2 class="counter" data-target="50">0</h2>
+            <p>Our Services</p>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+const counters = document.querySelectorAll(".counter");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            const counter = entry.target;
+            const target = Number(counter.dataset.target);
+
+            let current = 0;
+
+            const increment = Math.ceil(target / 100);
+
+            const updateCounter = () => {
+
+                current += increment;
+
+                if (current < target) {
+                    counter.innerText = current;
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.innerText = target + "+";
+                }
+
+            };
+
+            updateCounter();
+
+            observer.unobserve(counter);
+        }
+
+    });
+
+}, {
+    threshold: 0.5
+});
+
+counters.forEach(counter => {
+    observer.observe(counter);
+});
+
+</script>
+
+</body>
+</html>

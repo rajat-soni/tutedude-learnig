@@ -1,7 +1,7 @@
 
 // This project demonstrates the  DOM Manipulation and Even Handling.
 let box = document.querySelectorAll('.search-bar');
-let = inputText = document.querySelector('input');
+let inputText = document.querySelector('input');
 let btn = document.getElementById('btn-id')
 let userId = document.getElementById('userId');
 
